@@ -1,0 +1,62 @@
+#Form-control {
+    padding: 1rem;
+    height: max-content;
+    width: max-content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#Form-control .input {
+    padding: 0.6rem;
+    margin: 0.5rem 3rem;
+    width: 80%;
+    border-radius: 12px;
+}
+
+/* Overlay (background) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal {
+    background: white;
+    padding: 20px 5px;
+    border-radius: 10px;
+    width: max-content;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+#form-heading {
+    display: flex;
+    flex-direction: row;
+    /* justify-content: space-between; */
+    height: max-content;
+}
+
+#Form-control .dropDown {
+    padding: 0.6rem;
+    margin: 0.5rem 3rem;
+    width: 80%;
+    border-radius: 12px;
+}
+
+.option {
+    padding: 0.6rem;
+    margin: 0.5rem 3rem;
+    width: 80%;
+    border-radius: 12px;
+}

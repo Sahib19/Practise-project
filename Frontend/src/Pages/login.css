@@ -1,0 +1,29 @@
+#login-outer-box {
+    width: 30%;
+    max-height: 100vh;
+    border: 2px solid black;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    margin: 10rem auto;
+    border-radius: 15px;
+
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+
+}
+
+#login-form input {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    padding: 5px;
+}
+
+#login-form label {
+    font-size: 1.25rem;
+    margin-bottom: 3px;
+}

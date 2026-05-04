@@ -1,0 +1,31 @@
+#card-outer {
+    width: 20%;
+    height: 12rem;
+    padding: 1rem;
+    margin: 0.25rem 2rem 1rem 1rem;
+    border: 1px solid black;
+    border-radius: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+.title {
+    height: 35%;
+    font-size: 2rem;
+    display: flex;
+}
+
+.desc {
+    height: 20%;
+}
+
+.button {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    height: 20%;
+
+}

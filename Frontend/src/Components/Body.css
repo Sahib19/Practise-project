@@ -1,0 +1,45 @@
+#main-body {
+    padding: 1rem;
+
+}
+
+.tagline-div div:first-of-type {
+    font-size: 2rem;
+}
+
+.tagline-div div:last-of-type {
+    padding-left: 20px;
+    padding-top: 2px;
+}
+
+#card-div {
+    display: flex;
+    flex-direction: row;
+}
+
+#button-div {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: start;
+}
+
+.left-btn {
+    display: flex;
+    width: 45%;
+    justify-content: flex-start;
+}
+
+.right-btn {
+    display: flex;
+    width: 45%;
+    justify-content: end;
+}
+
+#taskDiv {
+    padding: 1.25rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    background-color: #f1f5f9;
+    min-height: 10rem;
+    border-radius: 0.75rem;
+}

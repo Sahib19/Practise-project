@@ -1,0 +1,31 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#main {
+    color: black;
+}
+
+#header {
+    background-color: #1e293b;
+    height: 4rem;
+    width: 95%;
+    margin: 0.25rem auto;
+}
+
+#main-body {
+    background-color: #f8fafc;
+    height: 85vh;
+    width: 95%;
+    margin: 0.25rem auto;
+}
+
+#footer {
+    background-color: #0f172a;
+    height: 4rem;
+    width: 99%;
+    margin: 0.15rem;
+    margin: 0 auto;
+}
