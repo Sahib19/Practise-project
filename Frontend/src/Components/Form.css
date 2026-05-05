@@ -1,62 +1,57 @@
 #Form-control {
-    padding: 1rem;
-    height: max-content;
-    width: max-content;
+    width: min(520px, 92vw);
+    padding: 2rem;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    gap: 1rem;
+    background: rgba(15, 23, 42, 0.95);
+    border-radius: 1.5rem;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
 }
 
-#Form-control .input {
-    padding: 0.6rem;
-    margin: 0.5rem 3rem;
-    width: 80%;
-    border-radius: 12px;
+#Form-control .input,
+#Form-control .dropDown,
+.option {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
 }
 
-/* Overlay (background) */
+#Form-control .input::placeholder,
+#Form-control .dropDown::placeholder {
+    color: rgba(226, 232, 240, 0.7);
+}
+
 .overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-
+    background: rgba(0, 0, 0, 0.55);
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 1rem;
 }
 
 .modal {
-    background: white;
-    padding: 20px 5px;
-    border-radius: 10px;
-    width: max-content;
+    width: min(540px, 95vw);
+    background: rgba(15, 23, 42, 0.96);
+    padding: 1.75rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(148, 163, 184, 0.2);
     display: flex;
-    justify-content: center;
     flex-direction: column;
-    align-items: center;
+    gap: 1rem;
 }
 
 #form-heading {
     display: flex;
-    flex-direction: row;
-    /* justify-content: space-between; */
-    height: max-content;
-}
-
-#Form-control .dropDown {
-    padding: 0.6rem;
-    margin: 0.5rem 3rem;
-    width: 80%;
-    border-radius: 12px;
-}
-
-.option {
-    padding: 0.6rem;
-    margin: 0.5rem 3rem;
-    width: 80%;
-    border-radius: 12px;
+    align-items: center;
+    justify-content: space-between;
 }

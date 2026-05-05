@@ -4,6 +4,7 @@ import { useState, useContext } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import './login.css';
 
 export default function Signup() {
     const { setUser } = useContext(AuthContext);
@@ -27,6 +28,8 @@ export default function Signup() {
         e.preventDefault();
         try {
             await axios.post("http://localhost:8080/signup", signupFormData, { withCredentials: true });
+            const userRes = await axios.get("http://localhost:8080/currentUser", { withCredentials: true });
+            setUser(userRes.data);
             navigate("/");
         } catch (err) {
             console.log(err.response?.data);
@@ -38,6 +41,10 @@ export default function Signup() {
             pwd: ""
         })
 
+    }
+
+    const taketologinpage = () => {
+        navigate('/login');
     }
 
     return (
@@ -57,6 +64,13 @@ export default function Signup() {
 
                         <Button text="Signup" onClick={handleSignupSubmit}></Button>
                     </form>
+
+                    <div className="login-footer">
+                        <span>Already have an account?</span>
+                        <button type="button" className="signup-link" onClick={taketologinpage}>
+                            Login
+                        </button>
+                    </div>
                 </div>
             </div>
         </>

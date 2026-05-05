@@ -8,10 +8,10 @@ import { useNavigate } from 'react-router-dom';
 export default function Header() {
     const navigate = useNavigate();
     const { user, setUser } = useContext(AuthContext);
-    const val = (user && user.username) ? user.username : "xyz";
+    const val = (user && user.username) ? user.username : "";
 
     const handleLogout = async () => {
-        await axios.post('http://localhost:8080/logout', { withCredentials: true });
+        await axios.post('http://localhost:8080/logout', {}, { withCredentials: true });
         setUser(null);
         navigate('/login');
 

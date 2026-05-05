@@ -5,6 +5,8 @@ import axios from "axios";
 export default function TaskCard({ task, handleDelete }) {
     const isCompleted = task.status === "Completed";
     const onDelete = () => {
+        const confirmDelete = window.confirm("Do you want to delete");
+        if (!confirmDelete) return;
         handleDelete(task._id);
     };
 

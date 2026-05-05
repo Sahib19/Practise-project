@@ -29,6 +29,8 @@ export default function Login() {
         try {
             e.preventDefault();
             await axios.post("http://localhost:8080/login", loginData, { withCredentials: true });
+            const userRes = await axios.get("http://localhost:8080/currentUser", { withCredentials: true });
+            setUser(userRes.data);
             navigate('/');
 
         } catch (err) {
@@ -39,6 +41,10 @@ export default function Login() {
             email: "",
             pwd: ""
         })
+    }
+
+    const taketosignuppage = () => {
+        navigate('/signup');
     }
     return (
         <>
@@ -52,6 +58,13 @@ export default function Login() {
 
                     <Button text="Login"></Button>
                 </form>
+
+                <div className="login-footer">
+                    <span>Don't have an account?</span>
+                    <button type="button" className="signup-link" onClick={taketosignuppage}>
+                        Sign up
+                    </button>
+                </div>
             </div>
         </>
     )

@@ -39,7 +39,10 @@ app.patch('/task/changeData/:id', authMiddleWare, async (req, res) => {
 app.post('/formData', authMiddleWare, async (req, res) => {
     console.log(req.body);
     try {
-        let task1 = new Task(req.body);
+        let task1 = new Task({
+            ...req.body,
+            user: req.user.userId
+        });
         await task1.save();
         res.send("Data Saved ");
     } catch (err) {
@@ -125,7 +128,7 @@ app.get('/currentUser', authMiddleWare, async (req, res) => {
 
 app.get('/getData', authMiddleWare, async (req, res) => {
     try {
-        let tasks = await Task.find();
+        let tasks = await Task.find({ user: req.user.userId }).populate("user");
         res.json(tasks);
     } catch (err) {
         console.log(err);
