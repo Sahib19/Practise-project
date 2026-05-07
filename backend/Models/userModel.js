@@ -17,6 +17,10 @@ const userSchema = new Schema({
     pwd: {
         type: String,
         required: true,
+    },
+    isPremium: {
+        type: Boolean,
+        default: false
     }
 }, { timestamps: true })
 

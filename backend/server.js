@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const app = express();
 const port = 8080;
@@ -10,6 +12,7 @@ const jwt = require("jsonwebtoken");
 const generaterToken = require("./util/generateToken")
 const authMiddleWare = require("./util/authMiddleware");
 const cookieParser = require("cookie-parser");
+const Razorpay = require("razorpay");
 app.use(cookieParser());
 
 
@@ -22,6 +25,89 @@ app.use(cors({
 
 // connect with mongo db
 connect();
+
+//creating razorpay instance
+const razorpay = new Razorpay({
+    key_id: process.env.RAZOR_PAY_TEST_KEY,
+    key_secret: process.env.RAZOR_PAY_TEST_SECRET
+})
+
+// razor pay create order route
+app.post('/createOrder', async (req, res) => {
+    try {
+
+        const options = {
+            amount: 500 * 100,
+            currency: "INR",
+            receipt: "receipt_order_1"
+        };
+
+        const order = await razorpay.orders.create(options);
+        res.json(order);
+
+
+    } catch (err) {
+        console.log(err);
+        res.status(500).send("Error while creating order");
+
+    }
+})
+const crypto = require("crypto");
+
+app.post("/verifyPayment", authMiddleWare, async (req, res) => {
+
+    try {
+
+        const {
+            razorpay_order_id,
+            razorpay_payment_id,
+            razorpay_signature
+        } = req.body;
+
+        // generate signature
+        const generated_signature = crypto
+            .createHmac("sha256", process.env.RAZOR_PAY_TEST_SECRET)
+            .update(razorpay_order_id + "|" + razorpay_payment_id)
+            .digest("hex");
+
+        // compare signatures
+        if (generated_signature === razorpay_signature) {
+
+            // payment verified
+            const result = await User.findByIdAndUpdate(
+                req.user.userId,
+                { isPremium: true },
+                { new: true }
+            ).select('-pwd');
+
+            res.status(200).json({
+                success: true,
+                message: "Payment Verified Successfully",
+                user: result
+            });
+
+        } else {
+
+            res.status(400).json({
+                success: false,
+                message: "Invalid Signature"
+            });
+
+        }
+
+    } catch (error) {
+
+        console.log(error);
+
+        res.status(500).json({
+            success: false,
+            message: "Server Error"
+        });
+
+    }
+
+});
+
 
 app.patch('/task/changeData/:id', authMiddleWare, async (req, res) => {
     try {
