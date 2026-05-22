@@ -81,6 +81,10 @@ export default function Header() {
         }
     }
 
+    const gotoProfilePage = () => {
+        navigate('/profile');
+    }
+
     return (
         <>
 
@@ -92,7 +96,7 @@ export default function Header() {
 
                 <div className="inner-box box2">
                     <button>Task</button>
-                    <button>Profile</button>
+                    <button onClick={gotoProfilePage}>Profile</button>
                     <button>Setting</button>
                 </div>
 

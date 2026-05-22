@@ -13,6 +13,7 @@ const generaterToken = require("./util/generateToken")
 const authMiddleWare = require("./util/authMiddleware");
 const cookieParser = require("cookie-parser");
 const Razorpay = require("razorpay");
+const uploads = require("./util/multer.js");
 app.use(cookieParser());
 
 
@@ -231,6 +232,11 @@ app.delete('/getData/:id', authMiddleWare, async (req, res) => {
     } catch (err) {
         res.status(500).send("Error While deleting the task");
     }
+})
+
+app.post('/upload', uploads.single("image"), (req, res) => {
+    console.log(req);
+    // req.file.path --> yaha url aa jaega image ka 
 })
 
 
